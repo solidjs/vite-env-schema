@@ -1,0 +1,71 @@
+{
+  "name": "vite-env-schema",
+  "version": "1.0.0-next.0",
+  "description": "Typed, validated client and runtime server environment variables for Vite",
+  "keywords": [
+    "environment",
+    "schema",
+    "standard-schema",
+    "validation",
+    "vite"
+  ],
+  "homepage": "https://github.com/solidjs/vite-env-schema#readme",
+  "bugs": {
+    "url": "https://github.com/solidjs/vite-env-schema/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solidjs/vite-env-schema.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "import": "./dist/define.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "tag": "next"
+  },
+  "scripts": {
+    "build": "rolldown -c",
+    "check": "publint && attw --pack . --profile esm-only",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "release": "pnpm build && changeset publish",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^2.30.0",
+    "@types/node": "^24.0.0",
+    "oxfmt": "^0.64.0",
+    "oxlint": "^1.79.0",
+    "publint": "^0.3.23",
+    "rolldown": "^1.2.4",
+    "rolldown-plugin-dts": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0 || ^9.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@11.22.0"
+}
